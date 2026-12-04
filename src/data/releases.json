@@ -1,23 +1,39 @@
 [
   {
+    "version": "1.3.7",
+    "tag": "v1.3.7",
+    "name": "v1.3.7",
+    "channel": "stable",
+    "published_at": "2026-12-04T12:27:06Z",
+    "release_url": "https://github.com/zhpelo/shopagg-b2b-website/releases/tag/v1.3.7",
+    "notes": [
+      "🚀 SHOPAGG CMS v1.3.7 — Docker 1 分钟极速启动、应用商店一键授权与插件防瘫痪隔离",
+      "> 💡 **版本亮点**：大幅降低自托管上手门槛，补齐应用商店主题/插件授权与扫码支付闭环，并全面加固插件运行时稳定性——即使第三方插件发生严重崩溃也不会拖垮整站。",
+      "✨ 核心更新 (Highlights)",
+      "**🐳 官方 Docker 一键启动**：新增 `Dockerfile` 与 `docker-compose.yml`（内置 Apache 伪静态、安全规则与数据卷持久化），`git clone` 后一条 `docker compose up -d` 即可 60 秒本地体验。",
+      "**🔐 SHOPAGG 账户弹窗一键授权（OAuth PKCE）**：在应用商店详情页与账户设置页，点击「使用 SHOPAGG 账户一键授权」即可弹窗登录并自动签发站点专属 Token 返回后台，告别手动复制粘贴（仍保留手动填写入口作为高级选项）。",
+      "**💳 应用商店付费与微信扫码闭环升级**：",
+      "补齐付费插件完整购买与授权校验流程（与主题详情页体验拉齐）；",
+      "微信支付新增零依赖原生 SVG 二维码展示与 3 秒自动轮询解锁，付款完成后页面自动刷新可立即下载安装；",
+      "绑定 Token 后自动回跳原详情页，不再丢失浏览上下文。",
+      "**🛡️ 插件故障隔离与防瘫痪加固**：",
+      "插件 `vendor/autoload.php` 改为按需懒加载并纳入异常隔离，提升普通页面速度的同时防止坏依赖导致整站白屏；",
+      "新增调用栈归因与 256 KB 按需 OOM 内存气囊，Fatal / Parse / OOM 崩溃 **1 次即刻熔断**；"
+    ],
+    "package": {
+      "url": "https://github.com/zhpelo/shopagg-b2b-website/archive/refs/tags/v1.3.7.zip",
+      "sha256": null,
+      "size": null
+    }
+  },
+  {
     "version": "1.3.6",
     "tag": "v1.3.6",
     "name": "v1.3.6",
     "channel": "stable",
     "published_at": "2026-11-12T10:20:55Z",
     "release_url": "https://github.com/zhpelo/shopagg-b2b-website/releases/tag/v1.3.6",
-    "notes": [
-      "更新产品分类查询，支持同时获取当前分类及其后代分类中的已上架产品",
-      "优化插件管理功能，自动同步插件信息并处理不可用插件，保留设置和数据",
-      "增强数据库操作的错误处理，添加异常抛出以提高稳定性",
-      "重构 AppStoreController 和 PluginAdminController，使其利用 AppStoreCatalog 服务来加载应用商店数据。",
-      "引入 AppStoreCatalog 服务，用于处理目录加载及缓存逻辑。",
-      "更新 AppStoreController，使其通过 AppStoreCatalog 获取主题和插件。",
-      "在 AppStoreController 中实现分页功能，以便更方便地浏览各项内容。",
-      "重构 PluginAdminController，使其利用 AppStoreCatalog 检查插件更新。",
-      "优化应用商店和插件管理页面的视图，增加更新提示及分页显示。",
-      "改进 AppStoreClient，简化资源列表获取流程并完善错误处理机制。"
-    ],
+    "notes": [],
     "package": {
       "url": "https://github.com/zhpelo/shopagg-b2b-website/archive/refs/tags/v1.3.6.zip",
       "sha256": null,
