@@ -128,8 +128,14 @@ body {
 .brand-copy {
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 4px;
     line-height: 1.05;
+}
+
+.brand-wordmark {
+    display: block;
+    height: 18px;
+    width: auto;
 }
 
 .brand-name {
