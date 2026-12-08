@@ -128,14 +128,15 @@ body {
 .brand-copy {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    line-height: 1.05;
+    gap: 5px;
+    width: 120px;
+    line-height: 1;
 }
 
 .brand-wordmark {
     display: block;
-    height: 18px;
-    width: auto;
+    width: 100%;
+    height: auto;
 }
 
 .brand-name {
@@ -145,10 +146,14 @@ body {
 }
 
 .brand-en {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
     color: var(--gray);
-    font-size: 0.68rem;
+    font-size: 14px;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    line-height: 1.1;
+    letter-spacing: 0;
 }
 
 .logo-white .brand-symbol {
