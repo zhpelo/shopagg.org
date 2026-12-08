@@ -50,7 +50,10 @@ const socialImage = new URL(image, Astro.site);
     <meta name="twitter:image" content={socialImage} />
 
     <title>{title}</title>
-    <link rel="icon" href="/assets/images/shopagg-favicon.png" type="image/png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/assets/images/shopagg-logo.svg" type="image/svg+xml" />
+    <link rel="icon" href="/assets/images/shopagg-favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" sizes="180x180" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="/assets/site.css" />
     {structuredData && (
