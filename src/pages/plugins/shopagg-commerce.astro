@@ -1,0 +1,253 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const title = 'SHOPAGG 零售电商插件（shopagg-commerce）- B2B 与样品直购双模式';
+const description = 'shopagg-commerce 是 SHOPAGG CMS 官方免费的零售电商核心插件：支持 B2B 询盘与样品/小单直购双模式、SKU 零售价与原子库存预扣、悬浮迷你购物车、游客免登录下单、银行转账、Stripe/PayPal 支付契约与订单邮件通知闭环。';
+
+const saleModes = [
+  {
+    code: 'inquiry_only',
+    badge: '默认模式 · 零破坏',
+    title: '仅 B2B 询盘',
+    summary: '保持存量外贸官网原有询盘流程，不显示购买按钮，适合大型定制设备与大宗 OEM/ODM 批发产品。'
+  },
+  {
+    code: 'hybrid',
+    badge: '外贸工厂推荐',
+    title: '询盘 + 样品/小单直购共存',
+    summary: '商品详情页同时提供 SKU 选择、样品直购/加购与大单 B2B 询盘入口，让海外买家直接在线付样品费，大单继续走 RFQ。'
+  },
+  {
+    code: 'retail_only',
+    badge: '纯 DTC 零售',
+    title: '仅零售直购',
+    summary: '自动隐藏 B2B 询盘表单，仅保留 SKU 规格、价格、实时库存与加入购物车 / 立即购买，适合标准现货与配件。'
+  }
+];
+
+const features = [
+  {
+    icon: 'fa-boxes-stacked',
+    title: 'SKU 零售价与原子库存预扣',
+    tag: '防超卖',
+    summary: '直接复用核心商品与 SKU 体系，下单事务内基于 SQLite 条件更新原子预扣库存；付款后正式扣减，取消或超时自动释放。',
+    id: 'inventory.atomic_reserve'
+  },
+  {
+    icon: 'fa-cart-shopping',
+    title: '悬浮迷你购物车与全主题兼容',
+    tag: '零侵入',
+    summary: '通过 Plugin API 1.0 过滤器与插槽自动注入购买面板与全站侧滑抽屉购物车，30+ 官方主题与任意第三方主题免改代码即可启用。',
+    id: 'storefront.mini_cart'
+  },
+  {
+    icon: 'fa-shield-halved',
+    title: '游客免登录下单与签名查单',
+    tag: '高转化',
+    summary: '海外买家无需繁琐注册即可直接填写收货地址完成下单；系统签发一次性加密查单链接，匿名无令牌访问自动拦截，不泄露客户隐私。',
+    id: 'checkout.guest_signed_lookup'
+  },
+  {
+    icon: 'fa-envelope-open-text',
+    title: '订单邮件通知闭环与内置 SMTP',
+    tag: '防拒付',
+    summary: '覆盖下单确认、付款收据、物流发货通知与商家收单提醒，异步队列投递不阻塞主流程；内置零依赖纯 PHP SMTP 客户端，支持后台测试发信与失败重发。',
+    id: 'mailer.outbox_smtp'
+  },
+  {
+    icon: 'fa-truck-fast',
+    title: '完整订单履约、审计与 CSV 导出',
+    tag: '全闭环',
+    summary: '深度融合后台「交易」分组，支持按状态筛选、确认线下银行转账收款、录入 DHL/FedEx 运单发货、退款与可选库存回补、操作审计日志与防注入 CSV 导出。',
+    id: 'orders.fulfillment_audit'
+  },
+  {
+    icon: 'fa-plug',
+    title: '开放服务契约与定时超时关单',
+    tag: 'Plugin API 1.0',
+    summary: '提供标准 cart.manager 与 order.manager 契约，消费 payment.gateway / payment.reconciler / notification.channel，并内置每 5 分钟自动关闭超时未付订单的后台任务。',
+    id: 'contracts.commerce_suite'
+  }
+];
+
+const ecosystem = [
+  {
+    id: 'shopagg-commerce',
+    name: 'SHOPAGG 零售电商核心',
+    tier: '核心免费',
+    version: 'v1.0.0',
+    summary: '双模式商品控制、SKU 库存预扣、迷你购物车、结账、内置银行转账（T/T）、订单履约与邮件通知闭环。',
+    cta: '下载核心插件'
+  },
+  {
+    id: 'shopagg-stripe',
+    name: 'SHOPAGG Stripe 支付网关',
+    tier: '配套生态',
+    version: 'v1.0.0',
+    summary: '国际信用卡、Apple Pay 与 Google Pay 收款（Stripe Checkout），支持 HMAC-SHA256 Webhook 验签、主动对账与后台退款。',
+    cta: '下载 Stripe 网关'
+  },
+  {
+    id: 'shopagg-paypal',
+    name: 'SHOPAGG PayPal 支付网关',
+    tier: '配套生态',
+    version: 'v1.0.0',
+    summary: 'PayPal Orders v2 国际收款，支持 Sandbox/Live 切换、回跳自动 Capture 对账、官方 Webhook 加密验签与后台退款。',
+    cta: '下载 PayPal 网关'
+  }
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'SHOPAGG 零售电商插件（shopagg-commerce）',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Linux, macOS, Windows (PHP 8.1+ / SQLite3)',
+  softwareVersion: '1.0.0',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD'
+  },
+  description
+};
+---
+
+<BaseLayout {title} {description} canonicalPath="/plugins/shopagg-commerce" structuredData={structuredData}>
+  <Header />
+  <main class="project-page">
+    <header class="project-hero compact">
+      <div class="container project-hero-grid">
+        <div>
+          <div class="project-eyebrow"><span class="status-dot"></span> Official Plugin · shopagg-commerce v1.0.0 · 核心免费</div>
+          <h1>SHOPAGG 零售电商插件</h1>
+          <p>专为外贸工厂与独立站打造的 <strong>B2B 询盘 + 样品/小单直购双模式</strong> 电商核心插件。无需修改核心代码或主题模板，1 分钟让你的 SHOPAGG CMS 官网具备在线接单、库存预扣、物流履约与邮件通知能力。</p>
+          <div class="hero-buttons">
+            <a href="#" class="btn btn-primary"><i class="fas fa-download"></i> 免费下载 v1.0.0（ZIP）</a>
+            <a href="#install" class="btn btn-outline"><i class="fas fa-list-check"></i> 安装与配置</a>
+            <a href="/developer/plugins#plugins" class="btn btn-outline"><i class="fas fa-code"></i> 插件架构文档</a>
+          </div>
+        </div>
+        <div class="capability-summary-card">
+          <strong>0 元</strong><span>核心插件免费使用</span>
+          <strong>3 种</strong><span>商品级 B2B / 零售模式</span>
+          <strong>10 张</strong><span>独立隔离 SQLite 业务表</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="container capability-catalog">
+      <section class="capability-group" id="dual-mode">
+        <div class="capability-group-heading">
+          <div class="capability-group-icon"><i class="fas fa-sliders"></i></div>
+          <div>
+            <h2>商品级双模式：大单询盘与样品直购互不冲突</h2>
+            <p>支持全局默认策略与单个商品精细覆盖，安装插件后存量 B2B 商品零变动，按需对精选品开启在线直购。</p>
+          </div>
+        </div>
+        <div class="capability-item-grid">
+          {saleModes.map((mode) => (
+            <article class="capability-item">
+              <div class="capability-item-top">
+                <h3>{mode.title}</h3>
+                <span class="stable-pill">{mode.badge}</span>
+              </div>
+              <p>{mode.summary}</p>
+              <code>sale_mode: {mode.code}</code>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="capability-group" id="features">
+        <div class="capability-group-heading">
+          <div class="capability-group-icon"><i class="fas fa-cart-shopping"></i></div>
+          <div>
+            <h2>核心功能与工程架构</h2>
+            <p>纯 PHP 8.1+ 与 SQLite3 零外部运行依赖，金额全程采用最小货币单位整型计算，严守 Plugin API 1.0 规范。</p>
+          </div>
+        </div>
+        <div class="capability-item-grid">
+          {features.map((item) => (
+            <article class="capability-item">
+              <div class="capability-item-top">
+                <h3><i class={`fas ${item.icon}`} style="margin-right:8px;color:#4f46e5;"></i>{item.title}</h3>
+                <span class="stable-pill">{item.tag}</span>
+              </div>
+              <p>{item.summary}</p>
+              <code>{item.id}</code>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="capability-group" id="ecosystem">
+        <div class="capability-group-heading">
+          <div class="capability-group-icon"><i class="fas fa-credit-card"></i></div>
+          <div>
+            <h2>配套支付与电商生态插件</h2>
+            <p>核心免费引流，内置银行转账（T/T）；通过标准 <code>payment.gateway</code> 契约按需叠加国际收款网关。</p>
+          </div>
+        </div>
+        <div class="capability-item-grid">
+          {ecosystem.map((pkg) => (
+            <article class="capability-item" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+              <div>
+                <div class="capability-item-top">
+                  <h3>{pkg.name}</h3>
+                  <span class="stable-pill">{pkg.tier}</span>
+                </div>
+                <p>{pkg.summary}</p>
+                <code>{pkg.id} · {pkg.version}</code>
+              </div>
+              <div>
+                <a href="#" class="btn btn-outline" style="width:100%;justify-content:center;">
+                  <i class="fas fa-download"></i> {pkg.cta}
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="capability-group" id="install">
+        <div class="capability-group-heading">
+          <div class="capability-group-icon"><i class="fas fa-rocket"></i></div>
+          <div>
+            <h2>3 步快速启用</h2>
+            <p>要求宿主机版本 <strong>SHOPAGG CMS &gt;= 1.3.8</strong>（PHP 8.1+、SQLite3）。</p>
+          </div>
+        </div>
+        <div class="capability-item-grid">
+          <article class="capability-item">
+            <div class="capability-item-top"><h3>1. 上传并启用 ZIP</h3><span class="stable-pill">Step 1</span></div>
+            <p>下载 <code>shopagg-commerce-1.0.0.zip</code>，进入后台「应用商店 → 插件管理 → 上传插件」安装并启用，系统自动创建 10 张隔离数据表。</p>
+          </article>
+          <article class="capability-item">
+            <div class="capability-item-top"><h3>2. 配置运费与 SMTP</h3><span class="stable-pill">Step 2</span></div>
+            <p>在插件设置页填写订单号前缀、基础运费/免邮门槛、银行转账说明与 SMTP 发信参数，并在「订单邮件」页发送一封测试邮件确认通畅。</p>
+          </article>
+          <article class="capability-item">
+            <div class="capability-item-top"><h3>3. 开启商品直购模式</h3><span class="stable-pill">Step 3</span></div>
+            <p>打开任意商品编辑页，在右侧「零售电商设置」卡片将销售模式设为「询盘 + 样品直购共存」并填写零售价/库存，前台立即生效。</p>
+          </article>
+        </div>
+
+        <div style="margin-top:32px;padding:28px;border-radius:18px;background:linear-gradient(135deg,#0f172a 0%,#312e81 100%);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;">
+          <div>
+            <h3 style="margin:0 0 6px;font-size:1.25rem;color:#fff;">准备好为你的外贸官网开启在线收单了吗？</h3>
+            <p style="margin:0;color:rgba(255,255,255,0.82);font-size:0.95rem;">下载 SHOPAGG 零售电商插件核心包，或一键开通云端体验站试跑完整流程。</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="#" class="btn btn-primary"><i class="fas fa-download"></i> 下载 shopagg-commerce</a>
+            <a href="https://www.shopagg.com/try" target="_blank" rel="noopener" class="btn oss-btn-light">云端免费体验 <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <Footer />
+  <script is:inline src="/scripts/site.js"></script>
+</BaseLayout>

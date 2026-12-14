@@ -4,6 +4,7 @@ import { developerDocumentation, usageDocumentation } from '../data/documentatio
 const pages = [
   '/',
   '/capabilities',
+  '/plugins/shopagg-commerce',
   '/releases',
   '/usage',
   ...usageDocumentation.map((page) => `/usage/${page.slug}`),
