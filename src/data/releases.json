@@ -1,5 +1,27 @@
 [
   {
+    "version": "1.3.8",
+    "tag": "v1.3.8",
+    "name": "v1.3.8",
+    "channel": "stable",
+    "published_at": "2026-12-14T03:21:10Z",
+    "release_url": "https://github.com/zhpelo/shopagg-b2b-website/releases/tag/v1.3.8",
+    "notes": [
+      "🚀 SHOPAGG CMS v1.3.8 — 产品一键复制、询盘防垃圾加固、留言 CSV 导出与品牌视觉焕新",
+      "> 💡 **版本亮点**：聚焦外贸工厂日常高频运营效率与站点防垃圾能力——上线后台「产品一键复制」、零依赖前台询盘/留言防垃圾机器人加固、留言 CSV 导出，并全面同步新版 SHOPAGG 品牌视觉。",
+      "✨ 核心更新 (Highlights)",
+      "**📋 后台产品一键复制（Duplicate Product）**：产品列表新增「复制为草稿」按钮，事务内完整克隆主信息、图集、SEO 字段与阶梯报价/SKU，自动生成唯一 `slug` 并以草稿状态直达编辑页，上架同系列多型号产品效率翻倍。",
+      "**🛡️ 前台询盘与留言防垃圾加固（零依赖）**：页面渲染层自动为全站所有主题的 `/inquiry` 与 `/contact` 表单注入隐藏蜜罐字段，叠加基于文件锁的 IP 滑动窗口限频（10 分钟最多 5 次）与服务端必填校验，静默拦截海外群发机器人。",
+      "**📥 联系留言 CSV 导出与表格安全加固**：后台留言列表新增「导出 CSV」（含 UTF-8 BOM 防 Excel 乱码），并同步为留言与询单导出加入 CSV 公式注入防护。",
+      "**🎨 全新 SHOPAGG 品牌视觉焕新**：后台与文档全面同步新版「聚合模块 S」品牌徽标及思源黑体-超黑斜体纯矢量字标。"
+    ],
+    "package": {
+      "url": "https://github.com/zhpelo/shopagg-b2b-website/archive/refs/tags/v1.3.8.zip",
+      "sha256": null,
+      "size": null
+    }
+  },
+  {
     "version": "1.3.7",
     "tag": "v1.3.7",
     "name": "v1.3.7",
