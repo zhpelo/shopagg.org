@@ -72,6 +72,8 @@ const features = [
   }
 ];
 
+const commerceDownloadUrl = 'https://github.com/zhpelo/shopagg-commerce/releases/download/v1.0.0/shopagg-commerce-1.0.0.zip';
+
 const ecosystem = [
   {
     id: 'shopagg-commerce',
@@ -79,7 +81,9 @@ const ecosystem = [
     tier: '核心免费',
     version: 'v1.0.0',
     summary: '双模式商品控制、SKU 库存预扣、迷你购物车、结账、内置银行转账（T/T）、订单履约与邮件通知闭环。',
-    cta: '下载核心插件'
+    cta: '下载核心插件',
+    downloadUrl: commerceDownloadUrl,
+    repoUrl: 'https://github.com/zhpelo/shopagg-commerce'
   },
   {
     id: 'shopagg-stripe',
@@ -87,7 +91,9 @@ const ecosystem = [
     tier: '配套生态',
     version: 'v1.0.0',
     summary: '国际信用卡、Apple Pay 与 Google Pay 收款（Stripe Checkout），支持 HMAC-SHA256 Webhook 验签、主动对账与后台退款。',
-    cta: '下载 Stripe 网关'
+    cta: '下载 Stripe 网关',
+    downloadUrl: 'https://github.com/zhpelo/shopagg-stripe/releases/download/v1.0.0/shopagg-stripe-1.0.0.zip',
+    repoUrl: 'https://github.com/zhpelo/shopagg-stripe'
   },
   {
     id: 'shopagg-paypal',
@@ -95,7 +101,9 @@ const ecosystem = [
     tier: '配套生态',
     version: 'v1.0.0',
     summary: 'PayPal Orders v2 国际收款，支持 Sandbox/Live 切换、回跳自动 Capture 对账、官方 Webhook 加密验签与后台退款。',
-    cta: '下载 PayPal 网关'
+    cta: '下载 PayPal 网关',
+    downloadUrl: 'https://github.com/zhpelo/shopagg-paypal/releases/download/v1.0.0/shopagg-paypal-1.0.0.zip',
+    repoUrl: 'https://github.com/zhpelo/shopagg-paypal'
   }
 ];
 
@@ -125,9 +133,9 @@ const structuredData = {
           <h1>SHOPAGG 零售电商插件</h1>
           <p>专为外贸工厂与独立站打造的 <strong>B2B 询盘 + 样品/小单直购双模式</strong> 电商核心插件。无需修改核心代码或主题模板，1 分钟让你的 SHOPAGG CMS 官网具备在线接单、库存预扣、物流履约与邮件通知能力。</p>
           <div class="hero-buttons">
-            <a href="#" class="btn btn-primary"><i class="fas fa-download"></i> 免费下载 v1.0.0（ZIP）</a>
+            <a href={commerceDownloadUrl} class="btn btn-primary" rel="noopener"><i class="fas fa-download"></i> 免费下载 v1.0.0（ZIP）</a>
+            <a href="https://github.com/zhpelo/shopagg-commerce" target="_blank" rel="noopener" class="btn btn-outline"><i class="fab fa-github"></i> GitHub 源码</a>
             <a href="#install" class="btn btn-outline"><i class="fas fa-list-check"></i> 安装与配置</a>
-            <a href="/developer/plugins#plugins" class="btn btn-outline"><i class="fas fa-code"></i> 插件架构文档</a>
           </div>
         </div>
         <div class="capability-summary-card">
@@ -202,9 +210,12 @@ const structuredData = {
                 <p>{pkg.summary}</p>
                 <code>{pkg.id} · {pkg.version}</code>
               </div>
-              <div>
-                <a href="#" class="btn btn-outline" style="width:100%;justify-content:center;">
+              <div style="display:flex;gap:8px;">
+                <a href={pkg.downloadUrl} class="btn btn-primary" style="flex:1;justify-content:center;" rel="noopener">
                   <i class="fas fa-download"></i> {pkg.cta}
+                </a>
+                <a href={pkg.repoUrl} target="_blank" rel="noopener" class="btn btn-outline" aria-label={`${pkg.id} GitHub`} style="padding:0 14px;">
+                  <i class="fab fa-github"></i>
                 </a>
               </div>
             </article>
@@ -241,7 +252,7 @@ const structuredData = {
             <p style="margin:0;color:rgba(255,255,255,0.82);font-size:0.95rem;">下载 SHOPAGG 零售电商插件核心包，或一键开通云端体验站试跑完整流程。</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:12px;">
-            <a href="#" class="btn btn-primary"><i class="fas fa-download"></i> 下载 shopagg-commerce</a>
+            <a href={commerceDownloadUrl} class="btn btn-primary" rel="noopener"><i class="fas fa-download"></i> 下载 shopagg-commerce</a>
             <a href="https://www.shopagg.com/try" target="_blank" rel="noopener" class="btn oss-btn-light">云端免费体验 <i class="fas fa-arrow-right"></i></a>
           </div>
         </div>
