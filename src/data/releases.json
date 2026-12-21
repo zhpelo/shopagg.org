@@ -1,5 +1,27 @@
 [
   {
+    "version": "1.3.9",
+    "tag": "v1.3.9",
+    "name": "v1.3.9",
+    "channel": "stable",
+    "published_at": "2026-12-21T03:32:00Z",
+    "release_url": "https://github.com/zhpelo/shopagg-b2b-website/releases/tag/v1.3.9",
+    "notes": [
+      "🚀 SHOPAGG CMS v1.3.9 — 默认主题原生适配零售电商双模式、友好错误页升级 & 官方零售插件套件首发",
+      "> 💡 **版本亮点**：默认主题产品详情页全面重构以原生适配 `shopagg-commerce v1.0.0`（支持 B2B 询盘 + 样品直购双模式），升级全局异常与致命错误渲染（告别静默跳转 404），并同步首发官方零售电商与 Stripe/PayPal 支付插件套件。",
+      "✨ 核心更新 (Highlights)",
+      "**🛒 默认主题重构 & 商业插件标准契约**：确立 `site.product.commerce_meta` Filter + `site.product.buy_box` Slot + `--sc-*` 品牌色变量 3 层主题适配规范；默认主题支持 `hybrid` 分段双 Tab、`retail_only` 零 B2B 冗余 DOM、桌面端吸顶购买卡、动态支付徽章与移动端吸底购买栏。",
+      "**🛠️ 全局错误渲染升级（按 `APP_DEBUG` 区分展示）**：新增 `ErrorRenderer` 接管未捕获异常与 Fatal 错误；Debug 模式显示源码上下文与调用栈，生产模式返回 HTTP 500 友好页面「程序遇到错误，请联系管理员处理」与参考编号，不再跳转 404。",
+      "**🎨 后台登录页美化 & Bulma 历史残留清零**：修复登录失败提示卡片位置与样式并更换新版品牌图标，彻底清理前台语言切换器最后一处旧 Bulma 类名。",
+      "**🧩 同期首发官方零售电商插件套件 `v1.0.0`**：`shopagg-commerce`（核心免费）、`shopagg-stripe`、`shopagg-paypal` 均已发布 Release 并上架官网专题页。"
+    ],
+    "package": {
+      "url": "https://github.com/zhpelo/shopagg-b2b-website/archive/refs/tags/v1.3.9.zip",
+      "sha256": null,
+      "size": null
+    }
+  },
+  {
     "version": "1.3.8",
     "tag": "v1.3.8",
     "name": "v1.3.8 — 产品一键复制、询盘防垃圾加固、留言 CSV 导出与品牌视觉焕新",
